@@ -1,24 +1,39 @@
-import { useEffect, useState } from 'react';
+const Task = ({ task, onOpen, onEdit, onDelete }) => {
+  return (
+    <article className="task-card" onClick={onOpen}>
+      <div className="task-card-body">
+        <div>
+          <p className={`status-badge status-${task.status.replace(/\s+/g, '-').toLowerCase()}`}>
+            {task.status}
+          </p>
+          <h3>{task.name}</h3>
+        </div>
 
-// eslint-disable-next-line react/prop-types
-const Task = ({ id }) => {
-
-  const [taskName, setTaskName] = useState(null);
-
-  useEffect(() => {
-    if (taskName === null) {
-      const storedName = sessionStorage.getItem(`task-${id}`);
-    
-      let taskName = `Task #${id+1}`;
-      if (!storedName) {
-        sessionStorage.setItem(`task-${id}`, `Task #${id+1}`);
-      }
-
-      setTaskName(storedName || taskName );
-    }
-  }, [taskName, id]);
-
-  return <>{taskName}</>;
+        <div className="task-card-actions">
+          <button
+            type="button"
+            className="icon-button"
+            onClick={(event) => {
+              event.stopPropagation();
+              onEdit();
+            }}
+          >
+            Edit
+          </button>
+          <button
+            type="button"
+            className="icon-button button-danger"
+            onClick={(event) => {
+              event.stopPropagation();
+              onDelete();
+            }}
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+    </article>
+  );
 };
 
 export default Task;

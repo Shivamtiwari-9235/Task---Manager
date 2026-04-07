@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-d
 import { Provider } from 'react-redux';
 import store from './store';
 import Board from './components/Board';
+import './App.css';
 
 function App() {
   return (
